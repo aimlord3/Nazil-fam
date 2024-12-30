@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nazil fam</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/Nazil logo.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/Nazil logo.PNG">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/Nazil logo.PNG">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="theme-color" content="#35424a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav a {
+            color: #ffffff;
+            padding: 10px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background: #e8491d;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+            background: #ffffff;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #35424a;
+            color: #ffffff;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .member {
+            margin: 20px 0;
+            padding: 10px;
+            background: #e2e2e2;
+        }
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+.member {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .member:hover {
+            transform: translateY(-5px);
+        }
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #89a8bb;
+        }
+        .member-info {
+            margin: 1rem 0;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #35424a;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .social-links a:hover {
+            background: #e8491d;
+            color: white;
+        }
+        .fa {
+            font-size: 1.2rem;
+        }
+        /* About section layout */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            position: relative;
+            padding-bottom: 4rem; /* Space for the curve */
+        }
+
+        #about p {
+            margin-right: 1rem;
+        }
+
+        /* Slider container */
+        .slider-container {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .slider {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            width: 25%;
+            height: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Slider navigation */
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .slider-nav-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            border: none;
+        }
+
+        .slider-nav-btn.active {
+            background: white;
+        }
+
+        /* Curved bottom */
+        .curve {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: #f4f4f4;
+        }
+
+        .curve::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 50% 50% 0 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            #about {
+                grid-template-columns: 1fr;
+            }
+            
+            .slider-container {
+                height: 300px;
+                margin-top: 1rem;
+            }
+        }
+
+        /* Events and Songs Section */
+        .events-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .event-list, .songs-list {
+            background: #f8f8f8;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .song-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .song-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .song-info {
+            flex: 1;
+        }
+
+        .song-title {
+            font-weight: bold;
+            color: #35424a;
+            margin-bottom: 0.5rem;
+        }
+
+        .song-artist {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .youtube-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #e62117;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: #fff;
+            border: 2px solid #e62117;
+            transition: all 0.3s ease;
+        }
+
+        .youtube-link:hover {
+            background: #e62117;
+            color: white;
+        }
+
+        .fa-youtube {
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .events-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Members section styling */
+        #members {
+            background-color: #110208;
+            padding: 3rem 0;
+            color: white;
+            margin: 2rem -2rem; /* Negative margin to extend beyond container */
+        }
+
+        #members h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 1rem 2rem;
+        }
+
+        .member {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .member:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #e8491d;
+            box-shadow: 0 0 20px rgba(232, 73, 29, 0.3);
+        }
+
+        .member-info {
+            margin: 1rem 0;
+        }
+
+        .member-info h3 {
+            color: #e8491d;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-info p {
+            color: #cccccc;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-links a:hover {
+            background: #e8491d;
+            border-color: #e8491d;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #members {
+                margin: 2rem -1rem;
+            }
+            
+            .members-grid {
+                padding: 1rem;
+            }
+        }
+
+        /* Events Section Background */
+        #events {
+            background-color: #35424a; /* Fallback color */
+            position: relative;
+            padding: 4rem 0;
+            margin: 2rem -2rem;
+            color: white;
+        }
+
+        /* Logo Watermark Style */
+        #events::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('path/to/sda-logo.png'); /* Replace with your logo path */
+            background-size: 40%;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.1; /* Subtle watermark effect */
+            z-index: 1;
+        }
+
+        /* Content overlay */
+        #events::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(53, 66, 74, 0.95),
+                rgba(53, 66, 74, 0.85)
+            );
+            z-index: 2;
+        }
+
+        #events > * {
+            position: relative;
+            z-index: 3; /* Places content above both overlays */
+        }
+
+        /* Rest of your events styling */
+        .events-container {
+            position: relative;
+            z-index: 3;
+        }
+
+        .event-list, .songs-list {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Consider adding the SDA gold color as accents */
+        .song-title {
+            color: #C4AA4E; /* SDA gold color */
+        }
+
+        .youtube-link:hover {
+            background: #C4AA4E;
+            border-color: #C4AA4E;
+        }
+
+        /* Contact Section Styling */
+        #contact {
+            background: linear-gradient(135deg, #35424a 0%, #1a2226 100%);
+            padding: 4rem 2rem;
+            margin: 2rem -2rem;
+            color: white;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('path/to/sda-logo.png') center no-repeat;
+            background-size: 50%;
+            opacity: 0.05;
+            z-index: 1;
+        }
+
+        #contact h2 {
+            color: #C4AA4E;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-info h3 {
+            color: #C4AA4E;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-details i {
+            width: 40px;
+            height: 40px;
+            background: #C4AA4E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: #35424a;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #C4AA4E;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #C4AA4E;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #C4AA4E;
+            color: #35424a;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #d4ba5e;
+            transform: translateY(-2px);
+        }
+
+        /* Social Media Links */
+        .social-links-contact {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links-contact a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C4AA4E;
+            transition: all 0.3s ease;
+        }
+
+        .social-links-contact a:hover {
+            background: #C4AA4E;
+            color: #35424a;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            #contact {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The choosen
+        </h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#members">Members</a>
+            <a href="#events">Events</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="about">
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>The Nazil religious group is a chosen community centered on the teachings of Jesus Christ, emphasizing love, compassion, and service to others. Members believe they have been specifically selected to embody and spread the grace of God, fostering personal relationships with Christ while finding redemption and eternal life through Him.</p>
+                <p>Grounded in the Bible as their ultimate authority, the group engages in regular scriptural studies to deepen their understanding of faith. Community and fellowship are vital, with gatherings, shared meals, and vibrant worship experiences that foster strong bonds among members.</p>
+            <i>The Nazil fam is now operating in Ruhango, Rwanda at Ecole de sciences Byimana</i>
+            </div>
+            
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide">
+                        <img src="images/Nazil logo.PNG" alt="Our logo">
+                    </div>
+                    <div class="slide">
+                        <img src="images/Jane.jpg" alt="Mère de famille">
+                    </div>
+                    <div class="slide">
+                        <img src="images/sda logo.PNG" alt="Bible study">
+                    </div>
+                    <div class="slide">
+                        <img src="images/Viera.jpg" alt="Père de la famille">
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-nav-btn active"></button>
+                    <button class="slider-nav-btn"></button>
+                    <button class="slider-nav-btn"></button>
+                    <button class="slider-nav-btn"></button>
+                </div>
+            </div>
+            <div class="curve"></div>
+        </section>
+        <blockquote>
+            <marquee><p><i>No longer forward nor behind,<br>
+            I look in hope and fear;<br>
+            I brood on the old paths of time,<br>
+            The long and weary years.</i></p></marquee>
+        </blockquote>
+        <section id="members">
+            <h2>Members</h2>
+            <div class="members-grid">
+                <!-- Member 1 -->
+                <div class="member">
+                    <img src="images/Jane.jpg" alt="Jane NYIRATABARO" class="member-photo">
+                    <div class="member-info">
+                        <h3>Jane</h3>
+                        <p>Group Leader - Passionate about teaching and mentoring young believers.</p>
+                        <i>She has a natural talent for engaging and inspiring her audience as an influencer. </i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250796133237" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/johndoe" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="member">
+                    <img src="images/Viera.jpg" alt="Sheja Vierra" class="member-photo">
+                    <div class="member-info">
+                        <h3>Sheja Vierra</h3>
+                        <p>Group Leader - Leading the community in praise and worship.He is also a deacon.</p>
+                        <i>He has a natural talent for excelling in both table tennis and football</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+25079311502" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/iam_vierra" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="member">
+                    <img src="images/Paccy.jpg" alt="MUGISHA Pacifique" class="member-photo">
+                    <div class="member-info">
+                        <h3>MUGISHA Pacifique</h3>
+                        <p>Youth Coordinator - Organizing activities for young members in church.</p>
+                        <i>He is a dedicated handball player who excels at solving complex math problems in his spare time.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+2509518445" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                <a href="https://instagram.com/pacific_epic" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/Cesar.jpg" alt="HIRWA Cesar" class="member-photo">
+                    <div class="member-info">
+                        <h3>HIRWA Cesar</h3>
+                        <p>Member of Ami de ciel </p>
+                        <i>He possess an innate skill for creating beautiful artwork.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567893" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/c_es_a_r_t" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 5 -->
+                <div class="member">
+                    <img src="images/Daniel.jpg" alt="MUGISHA Daniel" class="member-photo">
+                    <div class="member-info">
+                        <h3>MUGISHA Daniel</h3>
+                        <p>Member of Ami de ciel and UMURAGWA Group.</p>
+                        <i>He is a funny and talented influencer who connects with his audience.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250738836174" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/_d_an_41" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/Adeline.jpg" alt="UMUGWANEZA Adeline" class="member-photo">
+                    <div class="member-info">
+                        <h3>UMUGWANEZA Adeline</h3>
+                        <p>Member of Ami de ciel .</p>
+                        <i>She is a stunning model who shines on the runway.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+2507982992333" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/moi_a_de_li_ne" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/sda logo.PNG" alt="MUGISHA RURANGANWA Samuel" class="member-photo">
+                    <div class="member-info">
+                        <h3>MUGISHA RWANGANWA Samuel</h3>
+                        <i>He is a philosopher who questions the meaning of life.</i>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/sda logo.PNG" alt="UMUHOZA Natasha Sandrine" class="member-photo">
+                    <div class="member-info">
+                        <h3>UMUHOZA Natasha Sandrine</h3>
+                        <p>Member of Last voice choir.</p>
+                        <i>She loves to draw her favorite basketball players in action.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250731435266" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/n.a.s.h07" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/sda logo.PNG" alt="KABAGEMA Elissa" class="member-photo">
+                    <div class="member-info">
+                        <h3>KABAGEMA Elissa</h3>
+                        <p>Member of Last voice choir.</p>
+                        <i>He is a talented football player who spends his free time sketching the game he loves.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250790575842" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/davidb" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/sda logo.PNG" alt="UMUGWANEZA Karima Benithe" class="member-photo">
+                    <div class="member-info">
+                        <h3>UMUGWANEZA Karima Benithe</h3>
+                        <p>Ministry Coordinator. She is also the member of Ami de ciel</p>
+                        <i>In any choir, her enthusiasm for singing shines brightly, and her smile lights up the stage during every performance.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567894" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/karimabenithe" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/sda logo.PNG" alt="RURANGANWA Henry Orne" class="member-photo">
+                    <div class="member-info">
+                        <h3>RURANGIRWA Henry Orne</h3>
+                        <p>Bible Study Coordinator - Leading weekly scripture studies.</p>
+                        <i>Every time he picks up a pencil, his imagination comes to life, and he often loses track of time creating vibrant illustrations.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567894" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/davidb" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/sda logo.PNG" alt="IZIBYOSE John Hapiness" class="member-photo">
+                    <div class="member-info">
+                        <h3>IZIBYOSE John Hapiness</h3>
+                        <p>Bible Study Coordinator - Leading weekly scripture studies.</p>
+                        <i>In school, he entertains his classmates by incorporating funny illustrations into his presentations, turning even the dullest topics into comedic gold.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567894" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/davidb" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/Diane.jpg" alt="INGABIRE Diane" class="member-photo">
+                    <div class="member-info">
+                        <h3>INGABIRE Diane</h3>
+                        <p>Member of Last voice choir.</p>
+                        <i>Cooking is her way of expressing creativity, and she often creates beautifully plated dishes that are as pleasing to the eye as they are to the palate.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250734991282" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/i_.d.n._" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/Gasana.jpg" alt="GASANA Lilian" class="member-photo">
+                    <div class="member-info">
+                        <h3>GASANA Lilian</h3>
+                        <i>He dreams of playing in the NBA one day, working tirelessly to improve his skills and take his game to the next level.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567894" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/road_to_d1_rw" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/Intime.jpg" alt="SANGWA Intime" class="member-photo">
+                    <div class="member-info">
+                        <h3>SANGWA Intime</h3>
+                        <p>Member of Ami de ciel, UMURAGWA Group and étoile.</p>
+                        <i>He is not only a talented table tennis player but also excels at solving complex math problems.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250725120250" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/rexprod1" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/Joel.jpg" alt="ISHIMWE Joel" class="member-photo">
+                    <div class="member-info">
+                        <h3>ISHIMWE Joel</h3>
+                        <p>Evangelist.</p>
+                        <i>He is a talented actor who gives great performances and also makes documentaries that highlight important social issues. His sense of humor adds a fun touch to his work, combining laughter with serious topics to entertain and connect with people.</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567894" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/davidb" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/sda logo.PNG" alt="UWINGERI Nadine" class="member-photo">
+                    <div class="member-info">
+                        <h3>UWINGERI Nadine</h3>
+                        <p>Member of Last voice choir.</p>
+                        <i>She loves singing and often spends her free time belting out her favorite songs. It brings her immense joy and helps her express her feelings, especially when she shares her passion with friends and family.</i>
+        
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250738090689" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/davidb" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="member">
+                    <img src="images/J.Aime.jpg" alt="J.Aime IRABIZI" class="member-photo">
+                    <div class="member-info">
+                        <h3>J.Aime IRABIZI</h3>
+                        <p>DJ and deacon.</p>
+                        <i>To know more about J,Aime browse for <strong><span style="color: red;">aimelord3</span></strong> on Github</i>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/+250781683242" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://instagram.com/aimefrere369" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="events">
+            <h2>Events & Songs</h2>
+            <div class="events-container">
+                <!-- Events List -->
+                <div class="event-list">
+                    <h3>Events</h3>
+                    <ul>
+                        <li>
+                            <strong>English Service</strong><br>
+                            Date:Last Sabbath of the term<br>
+                            Time: 7:00 PM<br>
+                            Location: Reserved place for praying at school
+                        </li>
+                        <li>
+                            <strong>Bible Study</strong><br>
+                            Date:Random Sabbath<br>
+                            Time: 7:00 AM<br>
+                            Location: Reserved room
+                        </li>
+                        <li>
+                            <strong>Members Meeting</strong><br>
+                         <i>Mettings are not likely taking place at school, but when it happen by chance:</i><br>
+                            Date: First Saturday of Month<br>
+                            Time: Not constant<br>
+                            Location: Always changing
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Songs List -->
+                <div class="songs-list">
+                    <h3>Our Worship Songs</h3>
+                    Few in a hundred songs we have<br>
+                    <!-- Song 1 -->
+                    <div class="song-item">
+                        <div class="song-info">
+                            <div class="song-title">Nzabayo</div>
+                            <div class="song-artist">By Echo de ciel</div>
+                        </div>
+                        <a href="https://youtu.be/y-xYqm3DHeA" 
+                           class="youtube-link" 
+                           target="_blank">
+                            <i class="fab fa-youtube"></i>
+                            Watch
+                        </a>
+                    </div>
+
+                    <!-- Song 2 -->
+                    <div class="song-item">
+                        <div class="song-info">
+                            <div class="song-title">Wimusuzugura</div>
+                            <div class="song-artist">By Ambassadors of Christ</div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=pSHXiUnz5jI&pp=ygUbV2ltdXN1enVndXJhIGJ5IGFtYmFzc29kb3Jz" 
+                           class="youtube-link" 
+                           target="_blank">
+                            <i class="fab fa-youtube"></i>
+                            Watch
+                        </a>
+                    </div>
+                    <!-- Song 3 -->
+                    <div class="song-item">
+                        <div class="song-info">
+                            <div class="song-title">Show me the way</div>
+                            <div class="song-artist">By Ambassadors of Christ</div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=66ui7teA_rk&pp=ygUoc2hvdyBtZSB0aGUgd2F5IGJ5IGFtYmFzc2Fkb3JzIG9mIGNocmlzdA%3D%3D" 
+                           class="youtube-link" 
+                           target="_blank">
+                            <i class="fab fa-youtube"></i>
+                            Watch
+                        </a>
+                    </div>
+
+                    <!-- Song 4 -->
+                    <div class="song-item">
+                        <div class="song-info">
+                            <div class="song-title">New creation</div>
+                            <div class="song-artist">By The Clarion Call Ministry</div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=XyEP201QiTY&pp=ygUXbmV3IGNyZWF0aW9uIGJ5IGNsYXJpb24%3D" 
+                           class="youtube-link" 
+                           target="_blank">
+                            <i class="fab fa-youtube"></i>
+                            Watch
+                        </a>
+                    </div>
+
+                    <!-- Add more songs as needed -->
+                </div>
+            </div>
+        </section>
+<marquee><i>Try not to be a man of success but rather be a man of value.</i><br>
+<i>Success doesn't come from what you do occassionally, but what you do consistently.</i><br></marquee>
+
+<section id="resources">
+    <h2>Resources</h2>
+    <p>Here are some valuable resources to support your spiritual journey:</p>
+    
+    <h3>Devotionals</h3>
+    <ul>
+        <li><a href="https://www.biblegateway.com/devotionals/" target="_blank">Daily Devotional for Spiritual Growth</a></li>
+        <li><a href="https://odb.org/" target="_blank">Weekly Reflections: Finding Peace</a></li>
+    </ul>
+    
+    <h3>Articles</h3>
+    <ul>
+        <li><a href="https://www.christianitytoday.com/" target="_blank">Understanding Faith in Challenging Times</a></li>
+        <li><a href="https://www.christianpost.com/" target="_blank">The Power of Prayer and Community</a></li>
+    </ul>
+
+    <h3>Videos</h3>
+    <ul>
+        <li><a href="https://www.crossroads.net/media" target="_blank">Building a Relationship with God - Video Series</a></li>
+        <li><a href="https://www.pureflix.com/" target="_blank">Inspirational Sermons and Talks</a></li>
+    </ul>
+
+    <h3>Downloads</h3>
+    <ul>
+        <li><a href="https://churchsource.com/" target="_blank">Spiritual Growth Workbook (PDF)</a></li>
+        <li><a href="https://www.etsy.com/search?q=prayer+journal+template&dd_referrer=" target="_blank">Prayer Journal Template (DOC)</a></li>
+    </ul>
+</section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <div>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Location:</span>
+                                <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.019608329365!2d29.7411758249676!3d-2.1461771478347176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19c33527ed356d6f%3A0x9d32e98bd2e7cd5c!2sByimana%20School%20of%20Sciences%2C%20Byimana!5e0!3m2!1sen!2srw!4v1735388727186!5m2!1sen!2srw" 
+                                width="300" 
+                                height="250" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+250794636748</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>irabizijeanaime@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Service Hours: From Friday evening to Saturday 9:00 AM - 12:00 PM</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links-contact">
+    <a href="https://www.facebook.com/irabizi.jeanaime?mibextid=rS40aB7S9Ucbxw6v" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/aimefrere369" title="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://www.youtube.com/YourChannel" title="YouTube"><i class="fab fa-youtube"></i></a>
+<a href="https://wa.me/+250781683242" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="return validateForm(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+<bold><i>This website was made by J.Aime IRABIZI and hosted on Github by <strong><span style="color: red;">aimelord3</span></strong></i></bold>
+    <footer>
+        <p>&copy; [2k23-2k26] Nazil. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Image slider functionality
+        const slider = document.querySelector('.slider');
+        const slides = document.querySelectorAll('.slide');
+        const navBtns = document.querySelectorAll('.slider-nav-btn');
+        let currentSlide = 0;
+
+        // Function to update slider position
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 25}%)`;
+            
+            // Update navigation buttons
+            navBtns.forEach((btn, index) => {
+                btn.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Add click handlers to navigation buttons
+        navBtns.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                currentSlide = index;
+                updateSlider();
+            });
+        });
+
+        // Auto-advance slides
+        function autoAdvance() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        // Change slide every 5 seconds
+        setInterval(autoAdvance, 4000);
+    </script>
+
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Basic validation
+            if (formData.get('message').length < 10) {
+                alert('Please enter a message with at least 10 characters');
+                return false;
+            }
+            
+            // Here you would typically send the form data to your server
+            alert('Thank you for your message! We will get back to you soon.');
+            form.reset();
+        }
+    </script>
+    
+</body>
+</html>
